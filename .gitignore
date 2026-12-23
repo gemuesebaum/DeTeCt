@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# project
+data/
+runs/
+weights/
+*.pt
+*.pth
+*.onnx
+.ipynb_checkpoints/

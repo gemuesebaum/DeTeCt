@@ -1,0 +1,44 @@
+[project]
+name = "detect"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Paul Korte", email = "s6plkort@uni-bonn.de" }
+]
+requires-python = ">=3.12.3, <3.13"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.7.0",
+    "matplotlib>=3.11.2",
+    "nbconvert>=7.18.0",
+    "nbformat>=5.11.1",
+    "onnx>=1.23.2",
+    "onnxruntime>=1.32.0",
+    "onnxslim>=0.1.100",
+    "pandas>=3.1.2",
+    "pycocotools>=2.0.11",
+    "rfdetr>=1.13.2",
+    "torch>=2.16.0",
+    "torchvision>=0.29.2",
+    "tqdm>=4.70.2",
+    "ultralytics>=8.4.245",
+]
+
+[project.scripts]
+detect = "detect:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+# CPU-only PyTorch for local work (no GPU here). On the GPU server, drop these
+# sources (or point them at a CUDA index, e.g. https://download.pytorch.org/whl/cu128).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
