@@ -230,3 +230,5 @@ weights/
 *.pth
 *.onnx
 .ipynb_checkpoints/
+mlflow/
+mlruns/
